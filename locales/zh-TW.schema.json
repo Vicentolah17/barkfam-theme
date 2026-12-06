@@ -212,6 +212,7 @@
     "disclosures": "資訊揭露"
   },
   "settings": {
+    "barkfam_star_color": "Star color",
     "barkfam_summary_label": "Rating label",
     "barkfam_summary_rating": "Rating",
     "barkfam_review_photo": "Customer photo",
@@ -1336,10 +1337,10 @@
     "disclosures": "資訊揭露"
   },
   "info": {
-    "barkfam_summary_label": "Shown after the rating; say where it comes from, e.g. \"5,927 reviews on CJdropshipping\".",
+    "barkfam_summary_label": "Shown after the rating; say where it comes from, e.g. \"5,927 imported reviews\".",
     "barkfam_summary_rating": "Average out of 5, e.g. 4.5. Used only when no reviews app provides a rating.",
     "barkfam_review_photo": "Only a photo the reviewer took of the product they received.",
-    "barkfam_review_source": "Where the review comes from, e.g. \"Review from a CJdropshipping buyer\". Keep it when the review was not left on this store.",
+    "barkfam_review_source": "Where the review comes from, e.g. \"Imported review\". Keep it when the review was not left on this store.",
     "barkfam_ribbon_speed": "Seconds for one full loop. Lower is faster.",
     "barkfam_ribbon_overlap": "Sits the ribbon across the seam with the section above.",
     "barkfam_review_examples": "Shows example stars and 5 example review cards, marked as examples, on product pages without real reviews, so the layout can be checked in a preview link. Keep it off on the published theme.",

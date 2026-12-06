@@ -36,7 +36,7 @@
     position: relative;
     display: inline-flex;
     flex: none;
-    color: var(--bf-accent-soft);
+    color: var(--bf-star, var(--bf-accent-soft));
   }
 
   .bf-rating__layer {
@@ -55,7 +55,7 @@
   .bf-rating__layer--fill {
     position: absolute;
     inset: 0;
-    color: var(--bf-accent-soft);
+    color: var(--bf-star, var(--bf-accent-soft));
     clip-path: inset(0 calc(100% - var(--bf-rating-fill)) 0 0);
   }
 {% endstylesheet %}

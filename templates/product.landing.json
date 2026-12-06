@@ -46,7 +46,7 @@
                   "type": "barkfam-product-heading",
                   "settings": {
                     "rating_value": "4.5",
-                    "rating_label": "5,927 reviews on CJdropshipping"
+                    "rating_label": "5,927 imported reviews"
                   }
                 },
                 "price": {
@@ -169,7 +169,7 @@
               "type": "barkfam-product-reviews",
               "settings": {
                 "summary_rating": "4.5",
-                "summary_label": "5,927 reviews on CJdropshipping"
+                "summary_label": "5,927 imported reviews"
               },
               "blocks": {
                 "review_on_time": {
@@ -177,7 +177,7 @@
                   "settings": {
                     "rating": 5,
                     "text": "it showed up on time and  quality is way better than i expected for the price",
-                    "source": "Review from a CJdropshipping buyer"
+                    "source": "Imported review"
                   }
                 },
                 "review_cute": {
@@ -185,7 +185,7 @@
                   "settings": {
                     "rating": 5,
                     "text": "It turned out so cute lol.",
-                    "source": "Review from a CJdropshipping buyer"
+                    "source": "Imported review"
                   }
                 },
                 "review_material": {
@@ -193,7 +193,7 @@
                   "settings": {
                     "rating": 4,
                     "text": "sellers were super helpful and the material is really good.",
-                    "source": "Review from a CJdropshipping buyer"
+                    "source": "Imported review"
                   }
                 }
               },

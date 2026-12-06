@@ -2139,6 +2139,12 @@
         "label": "t:settings.barkfam_review_examples",
         "info": "t:info.barkfam_review_examples",
         "default": false
+      },
+      {
+        "type": "color",
+        "id": "barkfam_star_color",
+        "label": "t:settings.barkfam_star_color",
+        "default": "#2E9B55"
       }
     ]
   }

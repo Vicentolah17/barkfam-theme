@@ -212,6 +212,7 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "barkfam_star_color": "Cor das estrelas",
     "barkfam_summary_label": "Texto da nota",
     "barkfam_summary_rating": "Nota",
     "barkfam_review_photo": "Foto do cliente",
@@ -1336,10 +1337,10 @@
     "disclosures": "Divulgações"
   },
   "info": {
-    "barkfam_summary_label": "Aparece depois da nota; diga de onde ela vem, por exemplo \"5,927 reviews on CJdropshipping\".",
+    "barkfam_summary_label": "Aparece depois da nota; diga de onde ela vem, por exemplo \"5,927 imported reviews\".",
     "barkfam_summary_rating": "Média de 0 a 5, por exemplo 4.5. Usada só quando nenhum app de avaliações fornece a nota.",
     "barkfam_review_photo": "Só uma foto que o próprio cliente tirou do produto que recebeu.",
-    "barkfam_review_source": "De onde vem a avaliação, por exemplo \"Review from a CJdropshipping buyer\". Mantenha quando a avaliação não foi feita nesta loja.",
+    "barkfam_review_source": "De onde vem a avaliação, por exemplo \"Imported review\". Mantenha quando a avaliação não foi feita nesta loja.",
     "barkfam_ribbon_speed": "Segundos para uma volta completa. Menor é mais rápido.",
     "barkfam_ribbon_overlap": "Coloca a fita sobre a divisa com a seção de cima.",
     "barkfam_review_examples": "Mostra estrelas e 5 cards de avaliação de exemplo, marcados como exemplo, nos produtos sem avaliações reais, para conferir o layout num link de prévia. Mantenha desligado no tema publicado.",
