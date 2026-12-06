@@ -8,7 +8,8 @@
 
   Nothing renders on the storefront until there is a rating or an app block.
   The theme editor shows example cards, marked as examples, so the layout can be
-  judged before real reviews exist; they never reach the storefront.
+  judged before real reviews exist. The theme setting "Show example reviews"
+  shows them in preview links too; it stays off on the published theme.
 
   Block settings: heading.
 
@@ -33,8 +34,10 @@
     assign has_app_reviews = true
   endif
 
+  # Example cards: always in the theme editor, and on a theme whose "Show example reviews"
+  # setting is on (for preview links); never alongside real reviews
   assign show_examples = false
-  if has_app_reviews == false and request.design_mode
+  if has_app_reviews == false and request.design_mode or has_app_reviews == false and settings.barkfam_review_examples
     assign show_examples = true
   endif
 
@@ -78,7 +81,7 @@
     {%- if has_app_reviews -%}
       <div class="bf-product-reviews__app">{{ app_reviews }}</div>
     {%- elsif show_examples -%}
-      {%- comment -%} Editor-only layout preview; never rendered on the storefront {%- endcomment -%}
+      {%- comment -%} Layout preview only: theme editor or "Show example reviews" {%- endcomment -%}
       <ul class="bf-product-reviews__track" aria-label="{{ 'content.barkfam_example' | t }}">
         {%- for card in (1..5) -%}
           <li class="bf-product-reviews__card">
@@ -147,6 +150,7 @@
     display: grid;
     grid-auto-columns: min(78%, 260px);
     grid-auto-flow: column;
+    align-items: start;
     gap: 12px;
     margin: 0 calc(var(--bf-px) * -1);
     padding: 0 var(--bf-px) 4px;

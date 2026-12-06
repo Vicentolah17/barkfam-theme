@@ -6,8 +6,8 @@
   The pill shows on every product, or only on products carrying a given tag,
   so "Best seller" never lands on the wrong product. Stars come only from the
   standard reviews.rating and reviews.rating_count metafields that review apps
-  write, and the row is hidden without them (the theme editor shows a marked
-  example instead). The row links to #reviews, the product reviews block.
+  write, and the row is hidden without them (the theme editor, or the theme
+  setting "Show example reviews", shows a marked example instead). The row links to #reviews, the product reviews block.
 
   Block settings: pill, pill_tag, show_rating.
 
@@ -43,9 +43,10 @@
     assign heading_stars = heading_rating.rating | times: 5 | divided_by: heading_scale | round
   endif
 
-  # The theme editor shows a marked example row until a reviews app writes a real rating
+  # The theme editor, or a theme with "Show example reviews" on, shows a marked example row
+  # until a reviews app writes a real rating
   assign rating_example = false
-  if heading_rating == blank and request.design_mode
+  if heading_rating == blank and request.design_mode or heading_rating == blank and settings.barkfam_review_examples
     assign rating_example = true
     assign heading_stars = 5
   endif

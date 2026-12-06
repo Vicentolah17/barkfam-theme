@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "barkfam_reviews_preview": "Prévia de avaliações",
     "barkfam_product_reviews": "Avaliações do produto",
     "barkfam_size_row": "Linha de tamanho",
     "barkfam_size_guide": "Guia de tamanhos",
@@ -209,6 +210,7 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "barkfam_review_examples": "Mostrar avaliações de exemplo",
     "barkfam_hide_on_landing": "Esconder em páginas landing",
     "barkfam_size_guide_option": "Opção do guia de tamanhos",
     "barkfam_size_row_size": "Tamanho",
@@ -1320,6 +1322,7 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "barkfam_review_examples": "Mostra estrelas e 5 cards de avaliação de exemplo, marcados como exemplo, nos produtos sem avaliações reais, para conferir o layout num link de prévia. Mantenha desligado no tema publicado.",
     "barkfam_hide_on_landing": "Esconde esta coluna nos produtos com o modelo landing, para a página de anúncio não ter saídas.",
     "barkfam_product_reviews": "Adicione o bloco do seu app de avaliações (por exemplo um carrossel de avaliações) dentro deste bloco. A nota média vem do app. Enquanto não houver avaliações, só o editor do tema mostra cards de exemplo; a loja não mostra nada.",
     "barkfam_size_guide_option": "Nome da opção ao lado da qual fica o link do guia de tamanhos. Ligue o link no bloco Guia de tamanhos do seletor de variantes.",

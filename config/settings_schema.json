@@ -2129,5 +2129,17 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "t:names.barkfam_reviews_preview",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "barkfam_review_examples",
+        "label": "t:settings.barkfam_review_examples",
+        "info": "t:info.barkfam_review_examples",
+        "default": false
+      }
+    ]
   }
 ]
