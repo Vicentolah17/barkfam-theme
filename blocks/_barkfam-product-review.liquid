@@ -1,0 +1,87 @@
+{%- doc -%}
+  Renders one review card in the product reviews strip: stars, the review text,
+  an optional photo, author and a source line saying where the review comes
+  from (for example a supplier's marketplace). Nothing renders without text.
+  Styled by blocks/barkfam-product-reviews.liquid.
+
+  Block settings: rating, text, author, source, photo.
+
+  @example
+  {% content_for 'blocks' %}
+{%- enddoc -%}
+
+{%- if block.settings.text != blank -%}
+  <div class="bf-product-reviews__card" role="listitem" {{ block.shopify_attributes }}>
+    {%- if block.settings.photo != blank -%}
+      <span class="bf-product-reviews__media">
+        {{
+          block.settings.photo
+          | image_url: width: 600
+          | image_tag:
+            class: 'bf-product-reviews__photo',
+            widths: '260, 400, 520, 600',
+            sizes: '260px',
+            alt: '',
+            loading: 'lazy'
+        }}
+      </span>
+    {%- endif -%}
+    {% render 'barkfam-star-rating', rating: block.settings.rating, size: 14 %}
+    <p class="bf-product-reviews__text">{{ block.settings.text | escape }}</p>
+    {%- if block.settings.author != blank or block.settings.source != blank -%}
+      <p class="bf-product-reviews__byline">
+        {%- if block.settings.author != blank -%}
+          <span class="bf-product-reviews__author">{{ block.settings.author | escape }}</span>
+        {%- endif -%}
+        {%- if block.settings.source != blank -%}
+          <span class="bf-product-reviews__source">{{ block.settings.source | escape }}</span>
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:names.barkfam_product_review",
+  "tag": null,
+  "settings": [
+    {
+      "type": "range",
+      "id": "rating",
+      "label": "t:settings.barkfam_rating",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "t:settings.text"
+    },
+    {
+      "type": "text",
+      "id": "author",
+      "label": "t:settings.barkfam_review_author"
+    },
+    {
+      "type": "text",
+      "id": "source",
+      "label": "t:settings.barkfam_review_source",
+      "info": "t:info.barkfam_review_source"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo",
+      "label": "t:settings.barkfam_review_photo",
+      "info": "t:info.barkfam_review_photo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.barkfam_product_review"
+    }
+  ]
+}
+{% endschema %}

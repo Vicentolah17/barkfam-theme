@@ -44,7 +44,10 @@
               "blocks": {
                 "heading": {
                   "type": "barkfam-product-heading",
-                  "settings": {}
+                  "settings": {
+                    "rating_value": "4.5",
+                    "rating_label": "5,927 reviews on CJdropshipping"
+                  }
                 },
                 "price": {
                   "type": "price",
@@ -164,9 +167,37 @@
             },
             "reviews": {
               "type": "barkfam-product-reviews",
-              "settings": {},
-              "blocks": {},
-              "block_order": []
+              "settings": {
+                "summary_rating": "4.5",
+                "summary_label": "5,927 reviews on CJdropshipping"
+              },
+              "blocks": {
+                "review_on_time": {
+                  "type": "_barkfam-product-review",
+                  "settings": {
+                    "rating": 5,
+                    "text": "it showed up on time and  quality is way better than i expected for the price",
+                    "source": "Review from a CJdropshipping buyer"
+                  }
+                },
+                "review_cute": {
+                  "type": "_barkfam-product-review",
+                  "settings": {
+                    "rating": 5,
+                    "text": "It turned out so cute lol.",
+                    "source": "Review from a CJdropshipping buyer"
+                  }
+                },
+                "review_material": {
+                  "type": "_barkfam-product-review",
+                  "settings": {
+                    "rating": 4,
+                    "text": "sellers were super helpful and the material is really good.",
+                    "source": "Review from a CJdropshipping buyer"
+                  }
+                }
+              },
+              "block_order": ["review_on_time", "review_cute", "review_material"]
             },
             "accordion": {
               "type": "barkfam-accordion",

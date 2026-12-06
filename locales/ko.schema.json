@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "barkfam_product_review": "Review",
     "barkfam_ribbon": "Gift ribbon",
     "barkfam_reviews_preview": "Review previews",
     "barkfam_product_reviews": "Product reviews",
@@ -211,6 +212,11 @@
     "disclosures": "고지 사항"
   },
   "settings": {
+    "barkfam_summary_label": "Rating label",
+    "barkfam_summary_rating": "Rating",
+    "barkfam_review_photo": "Customer photo",
+    "barkfam_review_source": "Source",
+    "barkfam_review_author": "Author",
     "barkfam_ribbon_back": "Crossing band",
     "barkfam_ribbon_front": "Front band",
     "barkfam_ribbon_speed": "Loop duration",
@@ -1330,11 +1336,15 @@
     "disclosures": "고지 사항"
   },
   "info": {
+    "barkfam_summary_label": "Shown after the rating; say where it comes from, e.g. \"5,927 reviews on CJdropshipping\".",
+    "barkfam_summary_rating": "Average out of 5, e.g. 4.5. Used only when no reviews app provides a rating.",
+    "barkfam_review_photo": "Only a photo the reviewer took of the product they received.",
+    "barkfam_review_source": "Where the review comes from, e.g. \"Review from a CJdropshipping buyer\". Keep it when the review was not left on this store.",
     "barkfam_ribbon_speed": "Seconds for one full loop. Lower is faster.",
     "barkfam_ribbon_overlap": "Sits the ribbon across the seam with the section above.",
     "barkfam_review_examples": "Shows example stars and 5 example review cards, marked as examples, on product pages without real reviews, so the layout can be checked in a preview link. Keep it off on the published theme.",
     "barkfam_hide_on_landing": "Hides this column on products using the landing template, to keep ad pages free of exits.",
-    "barkfam_product_reviews": "Add your reviews app's block (for example a reviews carousel) inside this block. The average rating comes from the app. Until there are reviews, only the theme editor shows example cards; the store shows nothing.",
+    "barkfam_product_reviews": "Add Review blocks, or your reviews app's block, inside this block. The rating comes from the app, or from the rating fields above. Without reviews, only the theme editor (or \"Show example reviews\") shows example cards.",
     "barkfam_size_guide_option": "Name of the option the Size guide link sits beside. Turn the link on in the variant picker's Size guide block.",
     "barkfam_show_offers": "Replaces the quantity selector. Each offer sets the quantity bought; add matching discounts in Shopify admin for any saving you mention in a note.",
     "barkfam_show_add_to_cart": "When off, only the checkout buttons show (Buy it now, Shop Pay, PayPal and others).",

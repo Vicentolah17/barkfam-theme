@@ -1,17 +1,18 @@
 {%- doc -%}
-  Renders the product's customer reviews as a swipeable strip, with the average
-  rating above it. The reviews themselves come from a reviews app: add the app's
-  block (for example Judge.me's reviews carousel) inside this block. The
-  average and count read the standard reviews.rating and reviews.rating_count
-  metafields those apps write. This is the #reviews target of the rating link
+  Renders the product's reviews as a swipeable strip, with the average rating
+  above it and previous/next arrows on desktop. Reviews are _barkfam-product-review
+  blocks (each with a source line, for reviews brought in from elsewhere) or a
+  reviews app's block placed inside this one. The average comes from the
+  standard reviews.rating and reviews.rating_count metafields that review apps
+  write, or else from this block's summary settings, whose label should say
+  where the rating comes from. This is the #reviews target of the rating link
   under the product title.
 
-  Nothing renders on the storefront until there is a rating or an app block.
-  The theme editor shows example cards, marked as examples, so the layout can be
-  judged before real reviews exist. The theme setting "Show example reviews"
-  shows them in preview links too; it stays off on the published theme.
+  Nothing renders on the storefront without reviews or a rating. The theme
+  editor, and themes with "Show example reviews" on, show example cards marked
+  as examples while there are no reviews.
 
-  Block settings: heading.
+  Block settings: heading, summary_rating, summary_label.
 
   @example
   {% content_for 'block', type: 'barkfam-product-reviews', id: 'reviews', closest.product: product %}
@@ -24,53 +25,54 @@
   assign reviews_rating = reviews_product.metafields.reviews.rating.value
   assign reviews_count = reviews_product.metafields.reviews.rating_count.value
 
-  capture app_reviews
+  capture review_items
     content_for 'blocks'
   endcapture
 
-  assign has_app_reviews = false
-  assign app_reviews_text = app_reviews | strip
-  if app_reviews_text != blank
-    assign has_app_reviews = true
+  assign has_reviews = false
+  assign review_items_text = review_items | strip
+  if review_items_text != blank
+    assign has_reviews = true
   endif
 
-  # Example cards: always in the theme editor, and on a theme whose "Show example reviews"
-  # setting is on (for preview links); never alongside real reviews
+  # Example cards: in the theme editor, or with "Show example reviews" on; never beside real reviews
   assign show_examples = false
-  if has_app_reviews == false and request.design_mode or has_app_reviews == false and settings.barkfam_review_examples
+  if has_reviews == false and request.design_mode or has_reviews == false and settings.barkfam_review_examples
     assign show_examples = true
   endif
 
+  # The rating shown: a reviews app's metafield first, then this block's summary settings
+  assign summary_value = nil
+  assign summary_text = nil
   if reviews_rating != blank
     assign reviews_scale = reviews_rating.scale_max | default: 5
-    assign reviews_stars = reviews_rating.rating | times: 5 | divided_by: reviews_scale | round
-    assign reviews_average = reviews_rating.rating | times: 5 | divided_by: reviews_scale | round: 1
+    assign summary_value = reviews_rating.rating | times: 5 | divided_by: reviews_scale | round: 1
+    assign summary_text = 'content.barkfam_rating_out_of' | t: rating: summary_value
+    if reviews_count != blank
+      assign summary_text = summary_text | append: ' · ' | append: reviews_count | append: ' ' | append: 'content.reviews' | t
+    endif
+  elsif block.settings.summary_rating != blank
+    assign summary_value = block.settings.summary_rating | plus: 0
+    assign summary_text = block.settings.summary_rating | append: ' · ' | append: block.settings.summary_label
   elsif show_examples
-    assign reviews_stars = 5
+    assign summary_value = 5
   endif
 -%}
 
-{%- if has_app_reviews or reviews_rating != blank or show_examples -%}
+{%- if has_reviews or summary_value != blank or show_examples -%}
+  <script src="{{ 'barkfam-reviews.js' | asset_url }}" type="module"></script>
+
   <div id="reviews" class="bf-product-reviews" {{ block.shopify_attributes }}>
     <div class="bf-product-reviews__header">
       {%- if block.settings.heading != blank -%}
         <h2 class="bf-product-reviews__heading">{{ block.settings.heading | escape }}</h2>
       {%- endif -%}
 
-      {%- if reviews_rating != blank or show_examples -%}
+      {%- if summary_value != blank -%}
         <p class="bf-product-reviews__summary">
-          <span class="bf-stars" aria-hidden="true">
-            {%- for star in (1..5) -%}
-              <svg class="{% if star > reviews_stars %}bf-stars__empty{% endif %}" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
-              </svg>
-            {%- endfor -%}
-          </span>
-          {%- if reviews_rating != blank -%}
-            <span>
-              {{- 'content.barkfam_rating_out_of' | t: rating: reviews_average -}}
-              {%- if reviews_count != blank %} · {{ reviews_count }} {{ 'content.reviews' | t }}{% endif -%}
-            </span>
+          {% render 'barkfam-star-rating', rating: summary_value, size: 16 %}
+          {%- if summary_text != blank -%}
+            <span>{{ summary_text | escape }}</span>
           {%- else -%}
             <span class="bf-product-reviews__example-tag">{{ 'content.barkfam_example' | t }}</span>
           {%- endif -%}
@@ -78,31 +80,36 @@
       {%- endif -%}
     </div>
 
-    {%- if has_app_reviews -%}
-      <div class="bf-product-reviews__app">{{ app_reviews }}</div>
-    {%- elsif show_examples -%}
-      {%- comment -%} Layout preview only: theme editor or "Show example reviews" {%- endcomment -%}
-      <ul class="bf-product-reviews__track" aria-label="{{ 'content.barkfam_example' | t }}">
-        {%- for card in (1..5) -%}
-          <li class="bf-product-reviews__card">
-            {%- if card <= 2 -%}
-              <span class="bf-product-reviews__media">
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'bf-product-reviews__placeholder' }}
-              </span>
-            {%- endif -%}
-            <span class="bf-stars" aria-hidden="true">
-              {%- for star in (1..5) -%}
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
-                </svg>
-              {%- endfor -%}
-            </span>
-            <span class="bf-product-reviews__example-text">{{ 'content.barkfam_example_review' | t }}</span>
-            <span class="bf-product-reviews__example-tag">{{ 'content.barkfam_example' | t }}</span>
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
+    <barkfam-reviews-component class="bf-product-reviews__slider">
+      <div class="bf-product-reviews__track" role="list" ref="track">
+        {%- if has_reviews -%}
+          {{ review_items }}
+        {%- else -%}
+          {%- comment -%} Layout preview only: theme editor or "Show example reviews" {%- endcomment -%}
+          {%- for card in (1..5) -%}
+            <div class="bf-product-reviews__card bf-product-reviews__card--example" role="listitem">
+              {%- if card <= 2 -%}
+                <span class="bf-product-reviews__media">
+                  {{ 'product-apparel-1' | placeholder_svg_tag: 'bf-product-reviews__placeholder' }}
+                </span>
+              {%- endif -%}
+              {% render 'barkfam-star-rating', rating: 5, size: 14 %}
+              <span class="bf-product-reviews__example-text">{{ 'content.barkfam_example_review' | t }}</span>
+              <span class="bf-product-reviews__example-tag">{{ 'content.barkfam_example' | t }}</span>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+
+      <div class="bf-product-reviews__arrows">
+        <button type="button" class="bf-product-reviews__arrow" on:click="/previous" aria-label="{{ 'accessibility.slideshow_previous' | t }}">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        </button>
+        <button type="button" class="bf-product-reviews__arrow" on:click="/next" aria-label="{{ 'accessibility.slideshow_next' | t }}">
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+        </button>
+      </div>
+    </barkfam-reviews-component>
   </div>
 {%- endif -%}
 
@@ -141,10 +148,6 @@
     font-size: 14px;
   }
 
-  .bf-product-reviews__app {
-    min-width: 0;
-  }
-
   /* Swipeable strip: one and a bit cards on a phone, so the next one peeks in */
   .bf-product-reviews__track {
     display: grid;
@@ -166,7 +169,7 @@
     flex-direction: column;
     gap: 10px;
     padding: 14px;
-    border: 1px dashed var(--bf-line);
+    border: 1px solid var(--bf-line);
     border-radius: 16px;
     background-color: var(--bf-surface);
     font-size: 14px;
@@ -189,8 +192,87 @@
     fill: rgb(var(--bf-ink-rgb) / 0.25);
   }
 
+  .bf-product-reviews__card--example {
+    border-style: dashed;
+  }
+
+  .bf-product-reviews__photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .bf-product-reviews__text {
+    margin: 0;
+    color: var(--bf-ink);
+    text-wrap: pretty;
+  }
+
+  .bf-product-reviews__byline {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .bf-product-reviews__author {
+    font-weight: 600;
+  }
+
+  .bf-product-reviews__source {
+    color: var(--bf-muted);
+  }
+
   .bf-product-reviews__example-text {
     color: var(--bf-muted);
+  }
+
+  /* Arrows for mouse users, who cannot swipe the strip */
+  .bf-product-reviews__slider {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .bf-product-reviews__arrows {
+    display: none;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+
+  .bf-product-reviews__arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 1px solid var(--bf-line);
+    border-radius: 999px;
+    background-color: var(--bf-surface);
+    color: var(--bf-ink);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .bf-product-reviews__arrow:hover {
+    background-color: var(--bf-accent);
+    color: var(--bf-bg);
+  }
+
+  .bf-product-reviews__arrow:focus-visible {
+    outline: 2px solid var(--bf-accent);
+    outline-offset: 2px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .bf-product-reviews__arrows {
+      display: flex;
+    }
   }
 
   .bf-product-reviews__example-tag {
@@ -219,6 +301,9 @@
   "tag": null,
   "blocks": [
     {
+      "type": "_barkfam-product-review"
+    },
+    {
       "type": "@app"
     }
   ],
@@ -228,6 +313,18 @@
       "id": "heading",
       "label": "t:settings.heading",
       "default": "t:text_defaults.barkfam_product_reviews_heading"
+    },
+    {
+      "type": "text",
+      "id": "summary_rating",
+      "label": "t:settings.barkfam_summary_rating",
+      "info": "t:info.barkfam_summary_rating"
+    },
+    {
+      "type": "text",
+      "id": "summary_label",
+      "label": "t:settings.barkfam_summary_label",
+      "info": "t:info.barkfam_summary_label"
     },
     {
       "type": "paragraph",

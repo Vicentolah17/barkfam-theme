@@ -32,8 +32,21 @@ class BarkfamReviewsComponent extends Component {
     const slides = Array.from(track.children).filter((child) => child instanceof HTMLElement);
     if (slides.length < 2 || track.clientWidth === 0) return;
 
-    const current = Math.round(Math.abs(track.scrollLeft) / track.clientWidth);
-    const target = slides[(current + direction + slides.length) % slides.length];
+    // The current slide is the one whose start is nearest the scroll position, so
+    // slides narrower than the track (several in view) step one at a time too
+    const start = slides[0].offsetLeft;
+    const scrolled = Math.abs(track.scrollLeft);
+    let current = 0;
+    slides.forEach((slide, index) => {
+      if (Math.abs(slide.offsetLeft - start - scrolled) < Math.abs(slides[current].offsetLeft - start - scrolled)) {
+        current = index;
+      }
+    });
+
+    // Past the last slide that can still scroll into the start, wrap to the first
+    const atEnd = scrolled + track.clientWidth >= track.scrollWidth - 2;
+    const next = direction > 0 && atEnd ? slides.length : current + direction;
+    const target = slides[(next + slides.length) % slides.length];
     if (!target) return;
 
     target.scrollIntoView({

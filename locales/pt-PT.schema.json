@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "barkfam_product_review": "Avaliação",
     "barkfam_ribbon": "Fita de presente",
     "barkfam_reviews_preview": "Prévia de avaliações",
     "barkfam_product_reviews": "Avaliações do produto",
@@ -211,6 +212,11 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "barkfam_summary_label": "Texto da nota",
+    "barkfam_summary_rating": "Nota",
+    "barkfam_review_photo": "Foto do cliente",
+    "barkfam_review_source": "Origem",
+    "barkfam_review_author": "Autor",
     "barkfam_ribbon_back": "Fita cruzada",
     "barkfam_ribbon_front": "Fita da frente",
     "barkfam_ribbon_speed": "Duração do giro",
@@ -1330,11 +1336,15 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "barkfam_summary_label": "Aparece depois da nota; diga de onde ela vem, por exemplo \"5,927 reviews on CJdropshipping\".",
+    "barkfam_summary_rating": "Média de 0 a 5, por exemplo 4.5. Usada só quando nenhum app de avaliações fornece a nota.",
+    "barkfam_review_photo": "Só uma foto que o próprio cliente tirou do produto que recebeu.",
+    "barkfam_review_source": "De onde vem a avaliação, por exemplo \"Review from a CJdropshipping buyer\". Mantenha quando a avaliação não foi feita nesta loja.",
     "barkfam_ribbon_speed": "Segundos para uma volta completa. Menor é mais rápido.",
     "barkfam_ribbon_overlap": "Coloca a fita sobre a divisa com a seção de cima.",
     "barkfam_review_examples": "Mostra estrelas e 5 cards de avaliação de exemplo, marcados como exemplo, nos produtos sem avaliações reais, para conferir o layout num link de prévia. Mantenha desligado no tema publicado.",
     "barkfam_hide_on_landing": "Esconde esta coluna nos produtos com o modelo landing, para a página de anúncio não ter saídas.",
-    "barkfam_product_reviews": "Adicione o bloco do seu app de avaliações (por exemplo um carrossel de avaliações) dentro deste bloco. A nota média vem do app. Enquanto não houver avaliações, só o editor do tema mostra cards de exemplo; a loja não mostra nada.",
+    "barkfam_product_reviews": "Adicione blocos de Avaliação, ou o bloco do seu app de avaliações, dentro deste bloco. A nota vem do app ou dos campos de nota acima. Sem avaliações, só o editor do tema (ou \"Mostrar avaliações de exemplo\") mostra cards de exemplo.",
     "barkfam_size_guide_option": "Nome da opção ao lado da qual fica o link do guia de tamanhos. Ligue o link no bloco Guia de tamanhos do seletor de variantes.",
     "barkfam_show_offers": "Substitui o seletor de quantidade. Cada oferta define a quantidade comprada; crie os descontos correspondentes no admin da Shopify para qualquer economia citada na observação.",
     "barkfam_show_add_to_cart": "Desligado, aparecem só os botões de checkout (Comprar agora, Shop Pay, PayPal e outros).",

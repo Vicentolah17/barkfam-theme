@@ -1,0 +1,61 @@
+{%- doc -%}
+  Renders five stars filled to a rating, including fractions such as 4.5, with
+  the rating announced once to screen readers. Owns its own styles.
+
+  @param {number} rating - Rating out of 5, e.g. 4.5
+  @param {number} [size] - Star size in pixels, default 15
+
+  @example
+  {% render 'barkfam-star-rating', rating: 4.5, size: 16 %}
+{%- enddoc -%}
+
+{%- liquid
+  assign star_size = size | default: 15
+  assign star_fill = rating | times: 1.0 | divided_by: 5 | times: 100 | at_most: 100 | at_least: 0
+-%}
+
+<span
+  class="bf-rating"
+  role="img"
+  aria-label="{{ 'accessibility.rating' | t: rating: rating }}"
+  style="--bf-rating-fill: {{ star_fill }}%; --bf-rating-size: {{ star_size }}px;"
+>
+  {%- for layer in (1..2) -%}
+    <span class="bf-rating__layer{% if layer == 2 %} bf-rating__layer--fill{% endif %}" aria-hidden="true">
+      {%- for star in (1..5) -%}
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
+        </svg>
+      {%- endfor -%}
+    </span>
+  {%- endfor -%}
+</span>
+
+{% stylesheet %}
+  .bf-rating {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    color: var(--bf-accent-soft);
+  }
+
+  .bf-rating__layer {
+    display: flex;
+    gap: 2px;
+    color: rgb(var(--bf-ink-rgb) / 0.15);
+  }
+
+  .bf-rating__layer svg {
+    flex: none;
+    width: var(--bf-rating-size, 15px);
+    height: var(--bf-rating-size, 15px);
+  }
+
+  /* The filled row is clipped to the rating, so 4.5 shows four and a half stars */
+  .bf-rating__layer--fill {
+    position: absolute;
+    inset: 0;
+    color: var(--bf-accent-soft);
+    clip-path: inset(0 calc(100% - var(--bf-rating-fill)) 0 0);
+  }
+{% endstylesheet %}
