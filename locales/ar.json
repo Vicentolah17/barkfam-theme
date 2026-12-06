@@ -163,6 +163,9 @@
     }
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} من 5",
+    "barkfam_example_review": "ستظهر هنا مراجعة عميل بعد ربط تطبيق المراجعات.",
+    "barkfam_example": "مثال",
     "barkfam_days_left": {"zero": "لم يتبق أي يوم", "one": "يتبقى يوم واحد", "two": "يتبقى يومان", "few": "يتبقى {{ count }} أيام", "many": "يتبقى {{ count }} يومًا", "other": "يتبقى {{ count }} يوم"},
     "barkfam_contact_optional": "اختياري",
     "barkfam_contact_message": "الرسالة",

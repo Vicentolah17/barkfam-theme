@@ -133,6 +133,9 @@
     "zoom_media": "Fă zoom pe elementul media {{ index }}"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} din 5",
+    "barkfam_example_review": "Aici va apărea o recenzie de client după ce conectezi aplicația de recenzii.",
+    "barkfam_example": "Exemplu",
     "barkfam_days_left": {"one": "A mai rămas 1 zi", "other": "Au mai rămas {{ count }} de zile", "few": "Au mai rămas {{ count }} zile"},
     "barkfam_contact_optional": "opțional",
     "barkfam_contact_message": "Mesaj",

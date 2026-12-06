@@ -131,6 +131,9 @@
     "back_to_main_menu": "メインメニューに戻る"
   },
   "content": {
+    "barkfam_rating_out_of": "5点中{{ rating }}",
+    "barkfam_example_review": "レビューアプリを連携すると、ここにお客様のレビューが表示されます。",
+    "barkfam_example": "例",
     "barkfam_days_left": {"one": "残り{{ count }}日", "other": "残り{{ count }}日"},
     "barkfam_contact_optional": "任意",
     "barkfam_contact_message": "メッセージ",

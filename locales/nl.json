@@ -131,6 +131,9 @@
     "back_to_main_menu": "Terug naar hoofdmenu"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} van 5",
+    "barkfam_example_review": "Hier verschijnt een klantreview zodra je review-app is gekoppeld.",
+    "barkfam_example": "Voorbeeld",
     "barkfam_days_left": {"one": "Nog 1 dag", "other": "Nog {{ count }} dagen"},
     "barkfam_contact_optional": "optioneel",
     "barkfam_contact_message": "Bericht",

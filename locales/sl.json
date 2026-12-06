@@ -135,6 +135,9 @@
     "back_to_main_menu": "Nazaj na glavni meni"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} od 5",
+    "barkfam_example_review": "Tukaj bo prikazana ocena kupca, ko povežete aplikacijo za ocene.",
+    "barkfam_example": "Primer",
     "barkfam_days_left": {"one": "Še {{ count }} dan", "other": "Še {{ count }} dni", "two": "Še {{ count }} dneva", "few": "Še {{ count }} dnevi"},
     "barkfam_contact_optional": "neobvezno",
     "barkfam_contact_message": "Sporočilo",

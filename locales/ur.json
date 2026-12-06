@@ -151,6 +151,9 @@
     }
   },
   "content": {
+    "barkfam_rating_out_of": "5 میں سے {{ rating }}",
+    "barkfam_example_review": "ریویو ایپ جوڑنے کے بعد یہاں کسٹمر کا ریویو نظر آئے گا۔",
+    "barkfam_example": "مثال",
     "barkfam_days_left": {"one": "1 دن باقی", "other": "{{ count }} دن باقی"},
     "barkfam_contact_optional": "اختیاری",
     "barkfam_contact_message": "پیغام",

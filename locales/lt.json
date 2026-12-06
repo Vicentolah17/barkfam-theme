@@ -135,6 +135,9 @@
     "back_to_main_menu": "Atgal į pagrindinį meniu"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} iš 5",
+    "barkfam_example_review": "Prijungus atsiliepimų programėlę, čia bus rodomas pirkėjo atsiliepimas.",
+    "barkfam_example": "Pavyzdys",
     "barkfam_days_left": {"one": "Liko {{ count }} diena", "other": "Liko {{ count }} dienų", "few": "Liko {{ count }} dienos", "many": "Liko {{ count }} dienos"},
     "barkfam_contact_optional": "neprivaloma",
     "barkfam_contact_message": "Žinutė",

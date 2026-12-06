@@ -131,6 +131,9 @@
     "zoom_media": "{{ index }} 미디어 확대/축소"
   },
   "content": {
+    "barkfam_rating_out_of": "5점 만점에 {{ rating }}",
+    "barkfam_example_review": "리뷰 앱을 연결하면 여기에 고객 리뷰가 표시됩니다.",
+    "barkfam_example": "예시",
     "barkfam_days_left": {"one": "{{ count }}일 남음", "other": "{{ count }}일 남음"},
     "barkfam_contact_optional": "선택 사항",
     "barkfam_contact_message": "메시지",

@@ -131,6 +131,9 @@
     "zoom_media": "Zooma media {{ index }}"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} av 5",
+    "barkfam_example_review": "En kundrecension visas här när din recensionsapp är ansluten.",
+    "barkfam_example": "Exempel",
     "barkfam_days_left": {"one": "1 dag kvar", "other": "{{ count }} dagar kvar"},
     "barkfam_contact_optional": "valfritt",
     "barkfam_contact_message": "Meddelande",

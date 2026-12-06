@@ -133,6 +133,9 @@
     "back_to_main_menu": "Voltar ao menu principal"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} de 5",
+    "barkfam_example_review": "Uma avaliação de cliente aparece aqui quando a app de avaliações estiver ligada.",
+    "barkfam_example": "Exemplo",
     "barkfam_days_left": {"one": "Falta 1 dia", "other": "Faltam {{ count }} dias", "many": "Faltam {{ count }} dias"},
     "barkfam_contact_optional": "opcional",
     "barkfam_contact_message": "Mensagem",

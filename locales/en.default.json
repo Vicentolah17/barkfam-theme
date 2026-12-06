@@ -164,6 +164,9 @@
     }
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} out of 5",
+    "barkfam_example_review": "A customer review appears here once your reviews app is connected.",
+    "barkfam_example": "Example",
     "barkfam_days_left": {"one": "1 day left", "other": "{{ count }} days left"},
     "barkfam_contact_optional": "optional",
     "barkfam_contact_message": "Message",

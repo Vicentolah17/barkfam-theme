@@ -131,6 +131,9 @@
     "zoom_media": "Medyayı yakınlaştır: {{ index }}"
   },
   "content": {
+    "barkfam_rating_out_of": "5 üzerinden {{ rating }}",
+    "barkfam_example_review": "Değerlendirme uygulamanız bağlandığında burada bir müşteri yorumu görünür.",
+    "barkfam_example": "Örnek",
     "barkfam_days_left": {"one": "1 gün kaldı", "other": "{{ count }} gün kaldı"},
     "barkfam_contact_optional": "isteğe bağlı",
     "barkfam_contact_message": "Mesaj",

@@ -131,6 +131,9 @@
     "zoom_media": "Perbesar media {{ index }}"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} dari 5",
+    "barkfam_example_review": "Ulasan pelanggan akan muncul di sini setelah aplikasi ulasan terhubung.",
+    "barkfam_example": "Contoh",
     "barkfam_days_left": {"one": "Tinggal {{ count }} hari", "other": "Tinggal {{ count }} hari"},
     "barkfam_contact_optional": "opsional",
     "barkfam_contact_message": "Pesan",

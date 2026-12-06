@@ -131,6 +131,9 @@
     "back_to_main_menu": "Vissza a főmenübe"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} / 5",
+    "barkfam_example_review": "Itt jelenik meg egy vásárlói értékelés, ha összekapcsolod az értékelő alkalmazást.",
+    "barkfam_example": "Példa",
     "barkfam_days_left": {"one": "Még 1 nap", "other": "Még {{ count }} nap"},
     "barkfam_contact_optional": "nem kötelező",
     "barkfam_contact_message": "Üzenet",

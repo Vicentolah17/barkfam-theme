@@ -157,6 +157,9 @@
     }
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} מתוך 5",
+    "barkfam_example_review": "ביקורת לקוח תופיע כאן אחרי חיבור אפליקציית הביקורות.",
+    "barkfam_example": "דוגמה",
     "barkfam_days_left": {"one": "נותר יום אחד", "other": "נותרו {{ count }} ימים", "two": "נותרו יומיים"},
     "barkfam_contact_optional": "אופציונלי",
     "barkfam_contact_message": "הודעה",

@@ -27,6 +27,9 @@
     {%- if request.page_type == 'policy' -%}
       {%- render 'barkfam-prose' -%}
     {%- endif -%}
+    {%- if template.suffix == 'landing' -%}
+      {%- render 'barkfam-landing-chrome' -%}
+    {%- endif -%}
 
     {% if request.design_mode %}
       {%- render 'theme-editor' -%}

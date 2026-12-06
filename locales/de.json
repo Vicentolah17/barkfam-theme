@@ -131,6 +131,9 @@
     "back_to_main_menu": "Zurück zum Hauptmenü"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} von 5",
+    "barkfam_example_review": "Hier erscheint eine Kundenbewertung, sobald deine Bewertungs-App verbunden ist.",
+    "barkfam_example": "Beispiel",
     "barkfam_days_left": {"one": "Noch 1 Tag", "other": "Noch {{ count }} Tage"},
     "barkfam_contact_optional": "optional",
     "barkfam_contact_message": "Nachricht",

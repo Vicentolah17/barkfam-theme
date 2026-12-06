@@ -135,6 +135,9 @@
     "back_to_main_menu": "Zpět do hlavní nabídky"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} z 5",
+    "barkfam_example_review": "Po připojení aplikace pro recenze se zde zobrazí recenze zákazníka.",
+    "barkfam_example": "Ukázka",
     "barkfam_days_left": {"one": "Zbývá 1 den", "other": "Zbývá {{ count }} dní", "few": "Zbývají {{ count }} dny", "many": "Zbývá {{ count }} dne"},
     "barkfam_contact_optional": "nepovinné",
     "barkfam_contact_message": "Zpráva",

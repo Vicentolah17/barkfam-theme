@@ -135,6 +135,9 @@
     "back_to_main_menu": "Назад в главное меню"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} из 5",
+    "barkfam_example_review": "Здесь появится отзыв покупателя, когда вы подключите приложение отзывов.",
+    "barkfam_example": "Пример",
     "barkfam_days_left": {"one": "Остался {{ count }} день", "other": "Осталось {{ count }} дня", "few": "Осталось {{ count }} дня", "many": "Осталось {{ count }} дней"},
     "barkfam_contact_optional": "необязательно",
     "barkfam_contact_message": "Сообщение",

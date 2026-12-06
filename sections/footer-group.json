@@ -17,7 +17,8 @@
         "shop": {
           "type": "_barkfam-footer-column",
           "settings": {
-            "heading": "Shop"
+            "heading": "Shop",
+            "hide_on_landing": true
           },
           "blocks": {
             "home": {

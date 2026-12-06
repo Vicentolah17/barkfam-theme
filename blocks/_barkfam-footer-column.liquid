@@ -4,14 +4,15 @@
   Links are blocks rather than a navigation menu, so the column is edited in
   the theme editor. Styled by sections/barkfam-footer.liquid.
 
-  Block settings: heading, email.
+  Block settings: heading, email, hide_on_landing (hides the column on pages
+  using a "landing" template, to keep ad landing pages free of exits).
 
   @example
   {% content_for 'blocks' %}
 {%- enddoc -%}
 
 <nav
-  class="bf-footer__column"
+  class="bf-footer__column{% if block.settings.hide_on_landing and template.suffix == 'landing' %} hidden{% endif %}"
   {% if block.settings.heading != blank %}
     aria-label="{{ block.settings.heading | escape }}"
   {% endif %}
@@ -51,6 +52,13 @@
       "id": "email",
       "label": "t:settings.barkfam_email",
       "info": "t:info.barkfam_footer_column_email"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_on_landing",
+      "label": "t:settings.barkfam_hide_on_landing",
+      "info": "t:info.barkfam_hide_on_landing",
+      "default": false
     }
   ],
   "presets": [

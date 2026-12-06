@@ -131,6 +131,9 @@
     "back_to_main_menu": "Tilbage til hovedmenu"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} ud af 5",
+    "barkfam_example_review": "En kundeanmeldelse vises her, når din anmeldelsesapp er tilknyttet.",
+    "barkfam_example": "Eksempel",
     "barkfam_days_left": {"one": "1 dag tilbage", "other": "{{ count }} dage tilbage"},
     "barkfam_contact_optional": "valgfrit",
     "barkfam_contact_message": "Besked",

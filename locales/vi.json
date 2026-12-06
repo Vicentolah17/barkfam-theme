@@ -131,6 +131,9 @@
     "back_to_main_menu": "Quay lại menu chính"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} trên 5",
+    "barkfam_example_review": "Đánh giá của khách hàng sẽ hiển thị ở đây khi bạn kết nối ứng dụng đánh giá.",
+    "barkfam_example": "Ví dụ",
     "barkfam_days_left": {"one": "Còn {{ count }} ngày", "other": "Còn {{ count }} ngày"},
     "barkfam_contact_optional": "không bắt buộc",
     "barkfam_contact_message": "Tin nhắn",

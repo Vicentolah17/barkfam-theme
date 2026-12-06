@@ -133,6 +133,9 @@
     "back_to_main_menu": "Volver al menú principal"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} de 5",
+    "barkfam_example_review": "Aquí aparecerá una reseña de cliente cuando conectes tu app de reseñas.",
+    "barkfam_example": "Ejemplo",
     "barkfam_days_left": {"one": "Queda 1 día", "other": "Quedan {{ count }} días", "many": "Quedan {{ count }} días"},
     "barkfam_contact_optional": "opcional",
     "barkfam_contact_message": "Mensaje",

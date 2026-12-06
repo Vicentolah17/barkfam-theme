@@ -1,0 +1,44 @@
+{%- doc -%}
+  Slims the store chrome on pages that use a "landing" template (ad landing
+  pages): the header keeps only the logo, so the brand is visible without menu,
+  search or cart exits, and the footer drops the newsletter and lays out the
+  remaining columns (columns can be hidden per block with "Hide on landing pages").
+  Rendered from layout/theme.liquid only when template.suffix is "landing".
+
+  Selectors carry the header id and the menu-style attribute so they outrank
+  Horizon's drawer rules and the BarkFam header styles.
+
+  @example
+  {% render 'barkfam-landing-chrome' %}
+{%- enddoc -%}
+
+{% style %}
+  #header-component.header[data-menu-style] :is(.header__drawer, .header-menu, .search-action, header-actions) {
+    display: none;
+  }
+
+  /* Equal tracks either side keep the logo centred on phones; the row keeps the
+     height the icon targets gave it (60px on phones, 76px from tablet up) */
+  #header-component.header[data-menu-style] .header__columns.spacing-style {
+    --header-template-columns: 44px 48px 1fr 44px 48px;
+
+    min-height: 60px;
+  }
+
+  @media screen and (min-width: 750px) {
+    #header-component.header[data-menu-style] .header__columns.spacing-style {
+      --header-template-columns: 1fr;
+
+      min-height: 76px;
+      justify-content: center;
+    }
+  }
+
+  .bf-footer .bf-footer__newsletter {
+    display: none;
+  }
+
+  .bf-footer .bf-footer__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+{% endstyle %}

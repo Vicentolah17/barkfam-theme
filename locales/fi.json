@@ -131,6 +131,9 @@
     "back_to_main_menu": "Takaisin päävalikkoon"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} / 5",
+    "barkfam_example_review": "Asiakasarvio näkyy tässä, kun arvostelusovellus on yhdistetty.",
+    "barkfam_example": "Esimerkki",
     "barkfam_days_left": {"one": "1 päivä jäljellä", "other": "{{ count }} päivää jäljellä"},
     "barkfam_contact_optional": "valinnainen",
     "barkfam_contact_message": "Viesti",

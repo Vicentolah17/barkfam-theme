@@ -135,6 +135,9 @@
     "back_to_main_menu": "Wróć do menu głównego"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} na 5",
+    "barkfam_example_review": "Tu pojawi się opinia klienta po podłączeniu aplikacji z opiniami.",
+    "barkfam_example": "Przykład",
     "barkfam_days_left": {"one": "Został 1 dzień", "other": "Zostało {{ count }} dnia", "few": "Zostały {{ count }} dni", "many": "Zostało {{ count }} dni"},
     "barkfam_contact_optional": "opcjonalnie",
     "barkfam_contact_message": "Wiadomość",

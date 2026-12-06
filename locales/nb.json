@@ -131,6 +131,9 @@
     "zoom_media": "Zoom medier {{ index }}"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} av 5",
+    "barkfam_example_review": "En kundeanmeldelse vises her når anmeldelsesappen er koblet til.",
+    "barkfam_example": "Eksempel",
     "barkfam_days_left": {"one": "1 dag igjen", "other": "{{ count }} dager igjen"},
     "barkfam_contact_optional": "valgfritt",
     "barkfam_contact_message": "Melding",

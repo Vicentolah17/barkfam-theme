@@ -133,6 +133,9 @@
     "back_to_main_menu": "Natrag na glavni izbornik"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} od 5",
+    "barkfam_example_review": "Ovdje će se pojaviti recenzija kupca kad povežete aplikaciju za recenzije.",
+    "barkfam_example": "Primjer",
     "barkfam_days_left": {"one": "Još {{ count }} dan", "other": "Još {{ count }} dana", "few": "Još {{ count }} dana"},
     "barkfam_contact_optional": "neobavezno",
     "barkfam_contact_message": "Poruka",

@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "barkfam_product_reviews": "Product reviews",
     "barkfam_size_row": "Size row",
     "barkfam_size_guide": "Size guide",
     "barkfam_holiday": "Holiday drop",
@@ -208,6 +209,7 @@
     "disclosures": "開示情報"
   },
   "settings": {
+    "barkfam_hide_on_landing": "Hide on landing pages",
     "barkfam_size_guide_option": "Size guide option",
     "barkfam_size_row_size": "Size",
     "barkfam_size_note": "Note",
@@ -1186,6 +1188,7 @@
     "introducing_p": "<p><em>新登場</em></p>"
   },
   "text_defaults": {
+    "barkfam_product_reviews_heading": "What pet parents say",
     "barkfam_size_column_3": "Back length",
     "barkfam_size_column_2": "Chest",
     "barkfam_size_column_1": "Size",
@@ -1317,6 +1320,8 @@
     "disclosures": "開示情報"
   },
   "info": {
+    "barkfam_hide_on_landing": "Hides this column on products using the landing template, to keep ad pages free of exits.",
+    "barkfam_product_reviews": "Add your reviews app's block (for example a reviews carousel) inside this block. The average rating comes from the app. Until there are reviews, only the theme editor shows example cards; the store shows nothing.",
     "barkfam_size_guide_option": "Name of the option the Size guide link sits beside. Turn the link on in the variant picker's Size guide block.",
     "barkfam_show_offers": "Replaces the quantity selector. Each offer sets the quantity bought; add matching discounts in Shopify admin for any saving you mention in a note.",
     "barkfam_show_add_to_cart": "When off, only the checkout buttons show (Buy it now, Shop Pay, PayPal and others).",

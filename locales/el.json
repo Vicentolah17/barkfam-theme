@@ -131,6 +131,9 @@
     "back_to_main_menu": "Επιστροφή στο κύριο μενού"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} από 5",
+    "barkfam_example_review": "Εδώ θα εμφανιστεί μια αξιολόγηση πελάτη μόλις συνδεθεί η εφαρμογή αξιολογήσεων.",
+    "barkfam_example": "Παράδειγμα",
     "barkfam_days_left": {"one": "Απομένει 1 ημέρα", "other": "Απομένουν {{ count }} ημέρες"},
     "barkfam_contact_optional": "προαιρετικό",
     "barkfam_contact_message": "Μήνυμα",

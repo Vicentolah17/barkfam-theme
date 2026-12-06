@@ -131,6 +131,9 @@
     "back_to_main_menu": "กลับไปที่เมนูหลัก"
   },
   "content": {
+    "barkfam_rating_out_of": "{{ rating }} จาก 5",
+    "barkfam_example_review": "รีวิวของลูกค้าจะแสดงที่นี่เมื่อเชื่อมต่อแอปรีวิวแล้ว",
+    "barkfam_example": "ตัวอย่าง",
     "barkfam_days_left": {"one": "เหลืออีก {{ count }} วัน", "other": "เหลืออีก {{ count }} วัน"},
     "barkfam_contact_optional": "ไม่บังคับ",
     "barkfam_contact_message": "ข้อความ",

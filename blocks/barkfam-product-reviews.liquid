@@ -1,0 +1,239 @@
+{%- doc -%}
+  Renders the product's customer reviews as a swipeable strip, with the average
+  rating above it. The reviews themselves come from a reviews app: add the app's
+  block (for example Judge.me's reviews carousel) inside this block. The
+  average and count read the standard reviews.rating and reviews.rating_count
+  metafields those apps write. This is the #reviews target of the rating link
+  under the product title.
+
+  Nothing renders on the storefront until there is a rating or an app block.
+  The theme editor shows example cards, marked as examples, so the layout can be
+  judged before real reviews exist; they never reach the storefront.
+
+  Block settings: heading.
+
+  @example
+  {% content_for 'block', type: 'barkfam-product-reviews', id: 'reviews', closest.product: product %}
+{%- enddoc -%}
+
+{% render 'barkfam-ui' %}
+
+{%- liquid
+  assign reviews_product = closest.product
+  assign reviews_rating = reviews_product.metafields.reviews.rating.value
+  assign reviews_count = reviews_product.metafields.reviews.rating_count.value
+
+  capture app_reviews
+    content_for 'blocks'
+  endcapture
+
+  assign has_app_reviews = false
+  assign app_reviews_text = app_reviews | strip
+  if app_reviews_text != blank
+    assign has_app_reviews = true
+  endif
+
+  assign show_examples = false
+  if has_app_reviews == false and request.design_mode
+    assign show_examples = true
+  endif
+
+  if reviews_rating != blank
+    assign reviews_scale = reviews_rating.scale_max | default: 5
+    assign reviews_stars = reviews_rating.rating | times: 5 | divided_by: reviews_scale | round
+    assign reviews_average = reviews_rating.rating | times: 5 | divided_by: reviews_scale | round: 1
+  elsif show_examples
+    assign reviews_stars = 5
+  endif
+-%}
+
+{%- if has_app_reviews or reviews_rating != blank or show_examples -%}
+  <div id="reviews" class="bf-product-reviews" {{ block.shopify_attributes }}>
+    <div class="bf-product-reviews__header">
+      {%- if block.settings.heading != blank -%}
+        <h2 class="bf-product-reviews__heading">{{ block.settings.heading | escape }}</h2>
+      {%- endif -%}
+
+      {%- if reviews_rating != blank or show_examples -%}
+        <p class="bf-product-reviews__summary">
+          <span class="bf-stars" aria-hidden="true">
+            {%- for star in (1..5) -%}
+              <svg class="{% if star > reviews_stars %}bf-stars__empty{% endif %}" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
+              </svg>
+            {%- endfor -%}
+          </span>
+          {%- if reviews_rating != blank -%}
+            <span>
+              {{- 'content.barkfam_rating_out_of' | t: rating: reviews_average -}}
+              {%- if reviews_count != blank %} · {{ reviews_count }} {{ 'content.reviews' | t }}{% endif -%}
+            </span>
+          {%- else -%}
+            <span class="bf-product-reviews__example-tag">{{ 'content.barkfam_example' | t }}</span>
+          {%- endif -%}
+        </p>
+      {%- endif -%}
+    </div>
+
+    {%- if has_app_reviews -%}
+      <div class="bf-product-reviews__app">{{ app_reviews }}</div>
+    {%- elsif show_examples -%}
+      {%- comment -%} Editor-only layout preview; never rendered on the storefront {%- endcomment -%}
+      <ul class="bf-product-reviews__track" aria-label="{{ 'content.barkfam_example' | t }}">
+        {%- for card in (1..5) -%}
+          <li class="bf-product-reviews__card">
+            {%- if card <= 2 -%}
+              <span class="bf-product-reviews__media">
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'bf-product-reviews__placeholder' }}
+              </span>
+            {%- endif -%}
+            <span class="bf-stars" aria-hidden="true">
+              {%- for star in (1..5) -%}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/>
+                </svg>
+              {%- endfor -%}
+            </span>
+            <span class="bf-product-reviews__example-text">{{ 'content.barkfam_example_review' | t }}</span>
+            <span class="bf-product-reviews__example-tag">{{ 'content.barkfam_example' | t }}</span>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .bf-product-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    min-width: 0;
+    scroll-margin-block-start: 24px;
+    color: var(--bf-ink);
+    font-family: var(--bf-font-body);
+  }
+
+  .bf-product-reviews__header {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .bf-product-reviews__heading {
+    margin: 0;
+    font-family: var(--bf-font-display);
+    font-size: var(--bf-h3);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .bf-product-reviews__summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: var(--bf-muted);
+    font-size: 14px;
+  }
+
+  .bf-product-reviews__app {
+    min-width: 0;
+  }
+
+  /* Swipeable strip: one and a bit cards on a phone, so the next one peeks in */
+  .bf-product-reviews__track {
+    display: grid;
+    grid-auto-columns: min(78%, 260px);
+    grid-auto-flow: column;
+    gap: 12px;
+    margin: 0 calc(var(--bf-px) * -1);
+    padding: 0 var(--bf-px) 4px;
+    overflow-x: auto;
+    list-style: none;
+    scroll-padding-inline: var(--bf-px);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .bf-product-reviews__card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 14px;
+    border: 1px dashed var(--bf-line);
+    border-radius: 16px;
+    background-color: var(--bf-surface);
+    font-size: 14px;
+    line-height: 1.5;
+    scroll-snap-align: start;
+  }
+
+  .bf-product-reviews__media {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 12px;
+    background-color: var(--bf-alt);
+  }
+
+  .bf-product-reviews__placeholder {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: rgb(var(--bf-ink-rgb) / 0.25);
+  }
+
+  .bf-product-reviews__example-text {
+    color: var(--bf-muted);
+  }
+
+  .bf-product-reviews__example-tag {
+    align-self: flex-start;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: var(--bf-alt);
+    color: var(--bf-muted);
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  @media screen and (min-width: 750px) {
+    .bf-product-reviews__track {
+      grid-auto-columns: 220px;
+      margin: 0;
+      padding: 0 0 4px;
+      scroll-padding-inline: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:names.barkfam_product_reviews",
+  "tag": null,
+  "blocks": [
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:settings.heading",
+      "default": "t:text_defaults.barkfam_product_reviews_heading"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:info.barkfam_product_reviews"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:names.barkfam_product_reviews"
+    }
+  ]
+}
+{% endschema %}

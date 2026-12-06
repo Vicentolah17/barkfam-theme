@@ -9,10 +9,6 @@
  */
 {
   "sections": {
-    "breadcrumb": {
-      "type": "barkfam-breadcrumb",
-      "settings": {}
-    },
     "main": {
       "type": "product-information",
       "blocks": {
@@ -166,6 +162,12 @@
               "type": "barkfam-delivery",
               "settings": {}
             },
+            "reviews": {
+              "type": "barkfam-product-reviews",
+              "settings": {},
+              "blocks": {},
+              "block_order": []
+            },
             "accordion": {
               "type": "barkfam-accordion",
               "settings": {},
@@ -193,19 +195,16 @@
               "block_order": ["description", "shipping", "returns"]
             }
           },
-          "block_order": ["header", "benefits", "variant_picker", "buy_buttons", "delivery", "accordion"]
+          "block_order": ["header", "benefits", "variant_picker", "buy_buttons", "delivery", "reviews", "accordion"]
         }
       },
       "block_order": [],
       "settings": {
         "gap": 32,
-        "enable_sticky_add_to_cart": false
+        "enable_sticky_add_to_cart": false,
+        "padding-block-start": 16
       }
-    },
-    "recommendations": {
-      "type": "barkfam-recommendations",
-      "settings": {}
     }
   },
-  "order": ["breadcrumb", "main", "recommendations"]
+  "order": ["main"]
 }
