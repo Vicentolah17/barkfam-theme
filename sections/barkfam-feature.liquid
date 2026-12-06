@@ -176,17 +176,94 @@
 
   .bf-feature__step {
     display: grid;
-    grid-template-columns: 44px 1fr;
-    gap: 12px;
+    grid-template-columns: 32px 1fr;
+    gap: 16px;
+    align-items: start;
     padding-block: 14px;
     border-block-start: 1px solid var(--bf-line);
   }
 
+  /* The step numbers sit in circles on a rail; the rail and circles are drawn by scroll */
+  .bf-feature__step-list {
+    position: relative;
+  }
+
+  .bf-feature__step-list::before,
+  .bf-feature__step-list::after {
+    content: '';
+    position: absolute;
+    inset-block: 30px;
+    inset-inline-start: 15px;
+    width: 2px;
+    border-radius: 2px;
+    background-color: var(--bf-line);
+  }
+
+  .bf-feature__step-list::after {
+    background-color: var(--bf-accent);
+    transform: scaleY(var(--bf-rail-progress, 1));
+    transform-origin: top;
+  }
+
   .bf-feature__step-number {
-    color: var(--bf-accent);
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 2px solid var(--bf-accent);
+    border-radius: 999px;
+    background-color: var(--bf-accent);
+    color: var(--bf-surface-bg, var(--bf-alt));
     font-family: var(--bf-font-display);
-    font-size: 15px;
-    font-weight: 600;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bf-feature__step-list::after {
+        animation: bf-feature-rail linear both;
+        animation-timeline: view();
+        animation-range: entry 40% cover 60%;
+      }
+
+      .bf-feature__step-number {
+        animation: bf-feature-reach linear both;
+        animation-timeline: view();
+        animation-range: entry 70% cover 45%;
+      }
+    }
+  }
+
+  @keyframes bf-feature-rail {
+    from {
+      transform: scaleY(0);
+    }
+
+    to {
+      transform: scaleY(1);
+    }
+  }
+
+  @keyframes bf-feature-reach {
+    0%,
+    60% {
+      background-color: var(--bf-surface-bg, var(--bf-alt));
+      color: var(--bf-accent);
+      transform: scale(1);
+    }
+
+    80% {
+      transform: scale(1.18);
+    }
+
+    100% {
+      background-color: var(--bf-accent);
+      color: var(--bf-surface-bg, var(--bf-alt));
+      transform: scale(1);
+    }
   }
 
   .bf-feature__step-body {

@@ -70,6 +70,25 @@
         "product": "cute-and-warm-costume"
       }
     },
+    "ribbon": {
+      "type": "barkfam-ribbon",
+      "blocks": {
+        "shipping": {
+          "type": "ribbon_item",
+          "settings": {
+            "text": "Free US shipping"
+          }
+        },
+        "processing": {
+          "type": "ribbon_item",
+          "settings": {
+            "text": "Same-day order processing"
+          }
+        }
+      },
+      "block_order": ["shipping", "processing"],
+      "settings": {}
+    },
     "banners": {
       "type": "barkfam-banners",
       "blocks": {
@@ -346,6 +365,7 @@
   "order": [
     "hero",
     "holiday",
+    "ribbon",
     "banners",
     "best_sellers",
     "feature",

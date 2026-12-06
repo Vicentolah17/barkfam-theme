@@ -9,6 +9,7 @@
  */
 {
   "names": {
+    "barkfam_ribbon": "Fita de presente",
     "barkfam_reviews_preview": "Prévia de avaliações",
     "barkfam_product_reviews": "Avaliações do produto",
     "barkfam_size_row": "Linha de tamanho",
@@ -210,6 +211,11 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "barkfam_ribbon_back": "Fita cruzada",
+    "barkfam_ribbon_front": "Fita da frente",
+    "barkfam_ribbon_speed": "Duração do giro",
+    "barkfam_ribbon_overlap": "Sobrepor a seção de cima",
+    "barkfam_ribbon_cross": "Mostrar fita cruzada",
     "barkfam_review_examples": "Mostrar avaliações de exemplo",
     "barkfam_hide_on_landing": "Esconder em páginas landing",
     "barkfam_size_guide_option": "Opção do guia de tamanhos",
@@ -1190,6 +1196,8 @@
     "shop_collection": "<p>Descubra a nossa coleção selecionada, com favoritos escolhidos a dedo que aliam estilo e qualidade.</p>"
   },
   "text_defaults": {
+    "barkfam_ribbon_processing": "Same-day order processing",
+    "barkfam_ribbon_shipping": "Free US shipping",
     "barkfam_product_reviews_heading": "What pet parents say",
     "barkfam_size_column_3": "Back length",
     "barkfam_size_column_2": "Chest",
@@ -1322,6 +1330,8 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "barkfam_ribbon_speed": "Segundos para uma volta completa. Menor é mais rápido.",
+    "barkfam_ribbon_overlap": "Coloca a fita sobre a divisa com a seção de cima.",
     "barkfam_review_examples": "Mostra estrelas e 5 cards de avaliação de exemplo, marcados como exemplo, nos produtos sem avaliações reais, para conferir o layout num link de prévia. Mantenha desligado no tema publicado.",
     "barkfam_hide_on_landing": "Esconde esta coluna nos produtos com o modelo landing, para a página de anúncio não ter saídas.",
     "barkfam_product_reviews": "Adicione o bloco do seu app de avaliações (por exemplo um carrossel de avaliações) dentro deste bloco. A nota média vem do app. Enquanto não houver avaliações, só o editor do tema mostra cards de exemplo; a loja não mostra nada.",

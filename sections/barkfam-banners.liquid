@@ -126,6 +126,13 @@
      across it, both tied to the banner's pass through the viewport */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
+      /* Each banner unwraps from a narrower window as it comes into view */
+      .bf-banners .bf-banner {
+        animation: bf-banner-unwrap linear both;
+        animation-timeline: view();
+        animation-range: entry 0% cover 35%;
+      }
+
       .bf-banners .bf-banner__image {
         animation: bf-banner-parallax linear both;
         animation-timeline: view();
@@ -137,6 +144,16 @@
         animation-timeline: view();
         animation-range: cover;
       }
+    }
+  }
+
+  @keyframes bf-banner-unwrap {
+    from {
+      clip-path: inset(14% 8% 0 8% round var(--bf-r-lg));
+    }
+
+    to {
+      clip-path: inset(0 round var(--bf-r-lg));
     }
   }
 

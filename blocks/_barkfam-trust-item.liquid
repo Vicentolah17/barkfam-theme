@@ -11,7 +11,7 @@
 
 <div class="bf-trust__item" {{ block.shopify_attributes }}>
   {%- unless block.settings.icon == 'none' -%}
-    <span class="bf-trust__icon">
+    <span class="bf-trust__icon" data-icon="{{ block.settings.icon }}">
       <svg
         aria-hidden="true"
         width="20"

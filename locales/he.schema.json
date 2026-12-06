@@ -235,6 +235,8 @@
     "work_quickly_to_ship": "<p>נעבוד מהר כדי לשלוח את ההזמנה שלך בהקדם האפשרי. לאחר שההזמנה שלך תישלח, תקבל דוא&quot;ל עם מידע נוסף. זמני האספקה משתנים בהתאם למיקומך.</p>"
   },
   "info": {
+    "barkfam_ribbon_speed": "Seconds for one full loop. Lower is faster.",
+    "barkfam_ribbon_overlap": "Sits the ribbon across the seam with the section above.",
     "barkfam_review_examples": "Shows example stars and 5 example review cards, marked as examples, on product pages without real reviews, so the layout can be checked in a preview link. Keep it off on the published theme.",
     "barkfam_hide_on_landing": "Hides this column on products using the landing template, to keep ad pages free of exits.",
     "barkfam_product_reviews": "Add your reviews app's block (for example a reviews carousel) inside this block. The average rating comes from the app. Until there are reviews, only the theme editor shows example cards; the store shows nothing.",
@@ -301,6 +303,7 @@
     "media_type_info": "התכונות מאוכלסות מקישורי התפריט שלך"
   },
   "names": {
+    "barkfam_ribbon": "Gift ribbon",
     "barkfam_reviews_preview": "Review previews",
     "barkfam_product_reviews": "Product reviews",
     "barkfam_size_row": "Size row",
@@ -791,6 +794,11 @@
     "direction_top_start": "למעלה, התחלה"
   },
   "settings": {
+    "barkfam_ribbon_back": "Crossing band",
+    "barkfam_ribbon_front": "Front band",
+    "barkfam_ribbon_speed": "Loop duration",
+    "barkfam_ribbon_overlap": "Overlap the section above",
+    "barkfam_ribbon_cross": "Show crossing band",
     "barkfam_review_examples": "Show example reviews",
     "barkfam_hide_on_landing": "Hide on landing pages",
     "barkfam_size_guide_option": "Size guide option",
@@ -1277,6 +1285,8 @@
     "customer_account_menu": "תפריט חשבון לקוח"
   },
   "text_defaults": {
+    "barkfam_ribbon_processing": "Same-day order processing",
+    "barkfam_ribbon_shipping": "Free US shipping",
     "barkfam_product_reviews_heading": "What pet parents say",
     "barkfam_size_column_3": "Back length",
     "barkfam_size_column_2": "Chest",
