@@ -235,6 +235,7 @@
     "work_quickly_to_ship": "<p>ہم جلد از جلد آپ کا آرڈر شپ کرنے کے لیے تیزی سے کام کریں گے۔ آپ کا آرڈر شپ ہونے کے بعد، آپ کو مزید معلومات کے ساتھ ایک ای میل موصول ہوگی۔ آپ کے مقام کے لحاظ سے ترسیل کے اوقات مختلف ہو سکتے ہیں۔</p>"
   },
   "info": {
+    "barkfam_hide_images": "Hides pictures inside the text, such as photos pasted into a product description.",
     "barkfam_summary_label": "Shown after the rating; say where it comes from, e.g. \"5,927 imported reviews\".",
     "barkfam_summary_rating": "Average out of 5, e.g. 4.5. Used only when no reviews app provides a rating.",
     "barkfam_review_photo": "Only a photo the reviewer took of the product they received.",
@@ -799,6 +800,9 @@
     "below_media": "میڈیا کے نیچے"
   },
   "settings": {
+    "barkfam_hide_images": "Text only",
+    "barkfam_review_photo_3": "Customer photo 3",
+    "barkfam_review_photo_2": "Customer photo 2",
     "barkfam_star_color": "Star color",
     "barkfam_summary_label": "Rating label",
     "barkfam_summary_rating": "Rating",

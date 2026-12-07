@@ -212,6 +212,9 @@
     "disclosures": "Divulgações"
   },
   "settings": {
+    "barkfam_hide_images": "Somente texto",
+    "barkfam_review_photo_3": "Foto do cliente 3",
+    "barkfam_review_photo_2": "Foto do cliente 2",
     "barkfam_star_color": "Cor das estrelas",
     "barkfam_summary_label": "Texto da nota",
     "barkfam_summary_rating": "Nota",
@@ -1337,6 +1340,7 @@
     "disclosures": "Divulgações"
   },
   "info": {
+    "barkfam_hide_images": "Esconde imagens dentro do texto, como fotos coladas na descrição do produto.",
     "barkfam_summary_label": "Aparece depois da nota; diga de onde ela vem, por exemplo \"5,927 imported reviews\".",
     "barkfam_summary_rating": "Média de 0 a 5, por exemplo 4.5. Usada só quando nenhum app de avaliações fornece a nota.",
     "barkfam_review_photo": "Só uma foto que o próprio cliente tirou do produto que recebeu.",

@@ -192,6 +192,96 @@
     fill: rgb(var(--bf-ink-rgb) / 0.25);
   }
 
+  /* Reviewer photos: the first large, the rest side by side; tap to see them full size */
+  .bf-product-reviews__gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .bf-product-reviews__thumb {
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background-color: var(--bf-alt);
+    cursor: zoom-in;
+  }
+
+  .bf-product-reviews__thumb:first-child,
+  .bf-product-reviews__gallery--2 .bf-product-reviews__thumb {
+    grid-column: 1 / -1;
+  }
+
+  .bf-product-reviews__gallery--2 .bf-product-reviews__thumb:last-of-type {
+    aspect-ratio: 2 / 1;
+  }
+
+  .bf-product-reviews__thumb:focus-visible {
+    outline: 2px solid var(--bf-accent);
+    outline-offset: 2px;
+  }
+
+  .bf-product-reviews__thumb .bf-product-reviews__photo {
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  @media (hover: hover) {
+    .bf-product-reviews__thumb:hover .bf-product-reviews__photo {
+      transform: scale(1.05);
+    }
+  }
+
+  .bf-product-reviews__lightbox {
+    width: min(600px, calc(100vw - 24px));
+    max-height: 90vh;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--bf-r-lg);
+    background-color: var(--bf-bg);
+    box-shadow: 0 30px 80px rgb(30 30 30 / 0.35);
+  }
+
+  .bf-product-reviews__lightbox::backdrop {
+    background-color: rgb(30 30 30 / 0.6);
+  }
+
+  .bf-product-reviews__lightbox[open] {
+    animation: modalSlideInTop var(--animation-speed) var(--animation-easing) forwards;
+  }
+
+  .bf-product-reviews__lightbox.dialog-closing {
+    animation: modalSlideOutTop var(--animation-speed) var(--animation-easing) forwards;
+  }
+
+  .bf-product-reviews__lightbox-photos {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 90vh;
+    padding: 12px;
+    overflow-y: auto;
+  }
+
+  .bf-product-reviews__lightbox-photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .bf-product-reviews__lightbox-close {
+    position: absolute;
+    inset-block-start: 20px;
+    inset-inline-end: 20px;
+    border-radius: 999px;
+    background-color: var(--bf-surface);
+    box-shadow: 0 4px 12px rgb(30 30 30 / 0.2);
+  }
+
   .bf-product-reviews__card--example {
     border-style: dashed;
   }

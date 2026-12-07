@@ -172,6 +172,17 @@
                 "summary_label": "5,927 imported reviews"
               },
               "blocks": {
+                "review_cozy": {
+                  "type": "_barkfam-product-review",
+                  "settings": {
+                    "rating": 5,
+                    "text": "They're cozy and easy to put on.",
+                    "source": "Imported review",
+                    "photo": "shopify://shop_images/Captura_de_tela_2026-11-21_201507.png",
+                    "photo_2": "shopify://shop_images/Captura_de_tela_2026-11-21_201515.png",
+                    "photo_3": "shopify://shop_images/Captura_de_tela_2026-11-21_201528.png"
+                  }
+                },
                 "review_on_time": {
                   "type": "_barkfam-product-review",
                   "settings": {
@@ -197,7 +208,7 @@
                   }
                 }
               },
-              "block_order": ["review_on_time", "review_cute", "review_material"]
+              "block_order": ["review_cozy", "review_on_time", "review_cute", "review_material"]
             },
             "accordion": {
               "type": "barkfam-accordion",
@@ -208,6 +219,7 @@
                   "settings": {
                     "heading": "Description",
                     "source": "description",
+                    "hide_images": true,
                     "open_by_default": true
                   }
                 },

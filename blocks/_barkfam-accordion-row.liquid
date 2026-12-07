@@ -4,7 +4,8 @@
   text. Rows in the same section share a name, so opening one closes the
   others. Styled by blocks/barkfam-accordion.liquid.
 
-  Block settings: heading, source, content, open_by_default.
+  Block settings: heading, source, content, open_by_default, hide_images (hides
+  pictures inside the text, e.g. photos pasted into a product description).
 
   @example
   {% content_for 'blocks' %}
@@ -34,7 +35,7 @@
         <span class="bf-accordion__icon-minus">−</span>
       </span>
     </summary>
-    <div class="bf-accordion__content">{{ row_content }}</div>
+    <div class="bf-accordion__content{% if block.settings.hide_images %} bf-accordion__content--text-only{% endif %}">{{ row_content }}</div>
   </details>
 {%- endif -%}
 
@@ -71,6 +72,13 @@
       "label": "t:settings.text",
       "default": "t:html_defaults.barkfam_accordion_shipping",
       "visible_if": "{{ block.settings.source == 'custom' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "hide_images",
+      "label": "t:settings.barkfam_hide_images",
+      "info": "t:info.barkfam_hide_images",
+      "default": false
     },
     {
       "type": "checkbox",
